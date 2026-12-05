@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b1d">
 <title>poiuy's space · 好友游戏空间</title>
 <style>
-:root{--bg:#070b1d;--panel:rgba(17,27,58,.78);--line:rgba(112,151,255,.22);--cyan:#66e7ff;--violet:#a98cff;--text:#eef3ff;--muted:#9ba9cc;--gold:#ffd98a}
+:root{--bg:#070b1d;--panel:rgba(17,27,58,.86);--line:rgba(112,151,255,.22);--cyan:#66e7ff;--violet:#a98cff;--text:#eef3ff;--muted:#9ba9cc;--gold:#ffd98a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#25366e 0%,#101a3b 30%,#070b1d 68%);color:var(--text);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(1px 1px at 20% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 20%,#9bdfff 99%,transparent),radial-gradient(1px 1px at 40% 80%,#fff 99%,transparent),radial-gradient(2px 2px at 85% 65%,#b4a1ff 99%,transparent);background-size:180px 180px,230px 230px,270px 270px,330px 330px}
 a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(1160px,calc(100% - 36px));margin:auto;position:relative}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -16,12 +16,13 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .btn{border:1px solid var(--line);border-radius:12px;padding:12px 19px;color:var(--text);background:#18254d;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#70e7ff88;box-shadow:0 8px 28px #4ddcff20}.btn.primary{background:linear-gradient(110deg,#4acde9,#8a79ff);color:#071126;border:0;font-weight:800}
 .stats{display:flex;justify-content:center;gap:30px;margin-top:32px;color:var(--muted);font-size:12px}.stats b{color:#fff;font-size:16px;display:block;margin-bottom:3px}
 .section-head{display:flex;justify-content:space-between;align-items:end;margin:16px 0 18px;gap:16px}.section-head h2{font-size:21px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:6px 0 0}.tag{font-size:10px;letter-spacing:.12em;color:var(--cyan);border:1px solid #66e7ff44;border-radius:20px;padding:6px 10px}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.game{position:relative;min-height:174px;padding:18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,38,79,.88),rgba(10,17,42,.85));overflow:hidden;transition:.22s}.game:hover{transform:translateY(-4px);border-color:#75e9ff88;box-shadow:0 14px 38px #0005}.game:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-54px;bottom:-70px;background:var(--glow,#65e7ff);filter:blur(55px);opacity:.22}.game-icon{font-size:28px;margin-bottom:14px;filter:drop-shadow(0 0 12px #8beaff55)}.game h3{font-size:15px;margin:0 0 7px}.game p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.game-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:10px;color:#91a4d4}.soon{color:#b8a6ff;border:1px solid #a98cff44;border-radius:20px;padding:4px 8px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.game{position:relative;min-height:174px;padding:18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,38,79,.88),rgba(10,17,42,.85));overflow:hidden;transition:.22s}.game:hover{transform:translateY(-4px);border-color:#75e9ff88;box-shadow:0 14px 38px #0005}.game-icon{font-size:28px;margin-bottom:14px;filter:drop-shadow(0 0 12px #8beaff55)}.game h3{font-size:15px;margin:0 0 7px}.game p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.game-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:10px;color:#91a4d4}.soon{color:#b8a6ff;border:1px solid #a98cff44;border-radius:20px;padding:4px 8px}.game.ready{cursor:pointer;border-color:#66e7ff66}.game.ready .soon{color:#9ff5db;border-color:#3bd6aa66}
 .room{margin:42px 0 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px;backdrop-filter:blur(14px)}.panel h2{font-size:18px;margin:0 0 8px}.panel .sub{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 18px}.room-form{display:flex;gap:9px;flex-wrap:wrap}.room-form input{min-width:0;flex:1;background:#080f29;border:1px solid #6078b955;border-radius:10px;padding:12px;color:white;outline:none}.room-form input:focus{border-color:var(--cyan)}.room-note{font-size:11px;color:#8393ba;margin-top:13px;line-height:1.6}.room-code{display:flex;align-items:center;justify-content:space-between;background:#080f29;border:1px dashed #7188c477;border-radius:12px;padding:13px;margin-top:14px}.room-code strong{font-size:20px;letter-spacing:.18em;color:var(--cyan)}.room-code button{border:0;background:transparent;color:var(--muted);cursor:pointer}.feature-list{display:grid;gap:12px;margin-top:14px}.feature{display:flex;gap:10px;align-items:center;color:#c9d5f5;font-size:12px}.feature i{font-style:normal;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#283968;color:var(--cyan)}
 .footer{border-top:1px solid var(--line);padding:22px 0 34px;color:#7483a9;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.modal-backdrop{position:fixed;inset:0;background:#020615c9;display:none;place-items:center;padding:20px;z-index:5}.modal-backdrop.show{display:grid}.modal{width:min(440px,100%);border:1px solid #7b9bff55;border-radius:20px;background:#101a3b;padding:24px;box-shadow:0 25px 90px #0009}.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.7}.modal .btn{margin-top:12px}
+.modal-backdrop{position:fixed;inset:0;background:#020615d9;display:none;place-items:center;padding:20px;z-index:5}.modal-backdrop.show{display:grid}.modal{width:min(480px,100%);border:1px solid #7b9bff55;border-radius:20px;background:#101a3b;padding:24px;box-shadow:0 25px 90px #0009}.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.7}.modal .btn{margin-top:12px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#dffaff;color:#081329;padding:10px 16px;border-radius:30px;font-size:12px;font-weight:700;transition:.25s;z-index:8}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:850px){.games{grid-template-columns:repeat(2,1fr)}.room{grid-template-columns:1fr}.nav{gap:13px}}@media(max-width:520px){.shell{width:min(100% - 26px,1160px)}.topbar{height:64px}.nav{display:none}.hero{padding:55px 0 38px}.stats{gap:18px}.game{min-height:165px;padding:15px}.panel{padding:18px}.section-head{align-items:start;flex-direction:column}}
+#treasureGame{display:none;margin:24px 0 50px}.game-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.game-top h2{margin:0;font-size:22px}.game-board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:520px;margin:18px auto}.tile{aspect-ratio:1;border:1px solid #6585c866;border-radius:13px;background:linear-gradient(145deg,#1b2d5b,#0c1636);color:#d9e9ff;font-size:clamp(19px,4vw,28px);cursor:pointer;transition:.18s;box-shadow:inset 0 0 18px #73caff0a}.tile:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 0 18px #65e7ff22}.tile:disabled{cursor:default;opacity:1}.tile.dug{background:#182447;border-color:#536b9b}.tile.found{background:linear-gradient(145deg,#725a24,#2e2851);border-color:#ffd98a;box-shadow:0 0 24px #ffd98a44}.game-hint{background:#08132f;border:1px solid #66e7ff33;border-radius:14px;padding:14px;color:#c9d8f5;font-size:13px;line-height:1.7;min-height:82px}.score-row{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #7188c422;font-size:13px}.score-row.current{color:var(--cyan)}.score-row b{color:#fff}.pill{font-size:11px;border:1px solid #66e7ff44;border-radius:30px;padding:6px 10px;color:var(--cyan)}.game-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.small-note{font-size:11px;color:#8393ba;line-height:1.7;margin-top:14px}
+@media(max-width:850px){.games{grid-template-columns:repeat(2,1fr)}.room,.game-layout{grid-template-columns:1fr}.nav{gap:13px}}@media(max-width:520px){.shell{width:min(100% - 26px,1160px)}.topbar{height:64px}.nav{display:none}.hero{padding:55px 0 38px}.stats{gap:18px}.game{min-height:165px;padding:15px}.panel{padding:18px}.section-head{align-items:start;flex-direction:column}.game-board{gap:6px}.tile{border-radius:10px}}
 </style>
 </head>
 <body>
@@ -31,23 +32,18 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
   <nav class="nav"><a href="#games">游戏大厅</a><a href="#room">多人房间</a><a href="#about">关于空间</a></nav>
   <span class="status">● SYSTEM ONLINE</span>
 </header>
-
 <main>
-<section class="hero">
+<section class="hero" id="home">
   <div class="eyebrow">A SHARED UNIVERSE FOR FRIENDS</div>
   <h1>Welcome to<br><span>poiuy's space</span></h1>
   <p>一个为朋友准备的专属互动宇宙。组队闯关、互相挑战、解锁彩蛋——下一段快乐，从这里开始。</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="#games">进入游戏大厅&nbsp; ↗</a>
-    <a class="btn" href="#room">创建 / 加入房间</a>
-  </div>
+  <div class="hero-actions"><a class="btn primary" href="#games">进入游戏大厅&nbsp; ↗</a><a class="btn" href="#room">创建 / 加入房间</a></div>
   <div class="stats"><div><b>08</b> MINI GAMES</div><div><b>∞</b> GOOD MOMENTS</div><div><b>01</b> FRIEND UNIVERSE</div></div>
 </section>
-
 <section id="games">
-  <div class="section-head"><div><h2>探索游戏宇宙</h2><p>选择一个入口，开启你们的下一场冒险。</p></div><span class="tag">8 MODULES · PHASE 01</span></div>
+  <div class="section-head"><div><h2>探索游戏宇宙</h2><p>第一个游戏已经可以体验，其他入口正在开发中。</p></div><span class="tag">PHASE 02 · FIRST GAME</span></div>
   <div class="games">
-    <article class="game" style="--glow:#54e7ff"><div class="game-icon">🗺️</div><h3>寻宝大冒险</h3><p>探索未知地图，搜集线索，找到隐藏宝藏。</p><div class="game-foot"><span>ADVENTURE</span><span class="soon">即将开放</span></div></article>
+    <article class="game ready" id="treasureCard" style="--glow:#54e7ff"><div class="game-icon">🗺️</div><h3>寻宝大冒险</h3><p>探索未知地图，搜集线索，找到隐藏宝藏。</p><div class="game-foot"><span>ADVENTURE</span><span class="soon">现在开玩 ↗</span></div></article>
     <article class="game" style="--glow:#ffcb69"><div class="game-icon">⚡</div><h3>反应力挑战</h3><p>争分夺秒，看看谁才是反应速度之王。</p><div class="game-foot"><span>ARCADE</span><span class="soon">即将开放</span></div></article>
     <article class="game" style="--glow:#a98cff"><div class="game-icon">🔍</div><h3>侦探解谜</h3><p>拼凑蛛丝马迹，和朋友一起揭开谜底。</p><div class="game-foot"><span>MYSTERY</span><span class="soon">即将开放</span></div></article>
     <article class="game" style="--glow:#6df0c0"><div class="game-icon">🐱</div><h3>电子宠物</h3><p>领养一位小伙伴，一起照顾它慢慢长大。</p><div class="game-foot"><span>SIMULATION</span><span class="soon">即将开放</span></div></article>
@@ -58,54 +54,102 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
   </div>
 </section>
 
+<section id="treasureGame">
+  <div class="game-top"><div><div class="eyebrow">TREASURE HUNT · MINI GAME 01</div><h2>🗺️ 寻宝大冒险</h2></div><button class="btn" id="backHome">← 返回大厅</button></div>
+  <div class="game-layout">
+    <div class="panel">
+      <div class="game-top"><span class="pill" id="roundLabel">准备开始</span><span class="pill" id="turnLabel">等待玩家</span></div>
+      <p class="sub">轮流点击地图格子挖掘宝藏。每次挖掘后，系统会告诉你离宝藏有多近。找到宝藏的人获得积分！</p>
+      <div class="game-board" id="board" aria-label="寻宝地图"></div>
+      <div class="game-hint" id="hint">准备好了吗？添加玩家后，点击“开始寻宝”开启冒险。</div>
+      <div class="game-actions"><button class="btn primary" id="startGame">开始寻宝</button><button class="btn" id="newRound" disabled>再来一局</button></div>
+      <p class="small-note">玩法提示：地图共有 25 个地点，每局藏有 1 份宝藏。越靠近宝藏，提示越明显。每位玩家轮流挖掘，先找到宝藏即可赢得本局。</p>
+    </div>
+    <aside class="panel">
+      <h2>探险队成员</h2><p class="sub">可以添加 1–4 位玩家，在同一台设备上轮流进行。</p>
+      <div class="room-form"><input id="playerName" maxlength="12" placeholder="输入玩家昵称"><button class="btn" id="addPlayer">添加</button></div>
+      <div id="playersList" style="margin-top:12px"></div>
+      <div class="feature-list" style="margin-top:18px">
+        <div class="feature"><i>✦</i> 每局找到宝藏：+100 积分</div>
+        <div class="feature"><i>◎</i> 靠近宝藏会获得距离提示</div>
+        <div class="feature"><i>◇</i> 多局累计积分，争夺探险榜第一</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <section class="room" id="room">
   <div class="panel">
     <h2>建立你们的多人空间</h2>
-    <p class="sub">给房间起个名字，生成一个房间代码，再把代码分享给朋友。当前阶段先完成房间入口与界面原型。</p>
-    <div class="room-form">
-      <input id="roomName" maxlength="20" placeholder="输入房间名称，例如：周末快乐小队">
-      <button class="btn primary" id="createRoom">创建房间</button>
-    </div>
+    <p class="sub">给房间起个名字，生成一个房间代码，再把代码分享给朋友。</p>
+    <div class="room-form"><input id="roomName" maxlength="20" placeholder="输入房间名称，例如：周末快乐小队"><button class="btn primary" id="createRoom">创建房间</button></div>
     <div class="room-code" id="roomCodeBox" hidden><div><small style="color:var(--muted)">YOUR ROOM CODE</small><br><strong id="roomCode">------</strong></div><button id="copyCode">复制代码 ⧉</button></div>
-    <div class="room-form" style="margin-top:14px">
-      <input id="joinCode" maxlength="8" placeholder="输入朋友分享的房间代码">
-      <button class="btn" id="joinRoom">加入房间</button>
-    </div>
-    <p class="room-note">提示：本阶段的房间代码仅在当前浏览器生成演示，不会让不同设备实时连线。真正的跨设备多人同步将在后续阶段接入在线服务。</p>
+    <div class="room-form" style="margin-top:14px"><input id="joinCode" maxlength="8" placeholder="输入朋友分享的房间代码"><button class="btn" id="joinRoom">加入房间</button></div>
+    <p class="room-note">注意：当前寻宝游戏支持同一台设备多人轮流玩。不同手机之间的实时同步和远程房间功能还未接入，后续需要连接在线数据库。</p>
   </div>
-  <div class="panel" id="about">
-    <h2>空间功能预告</h2><p class="sub">让每一次进入，都有新的发现。</p>
-    <div class="feature-list">
-      <div class="feature"><i>✦</i> 个人昵称与玩家身份</div>
-      <div class="feature"><i>◎</i> 好友房间与组队入口</div>
-      <div class="feature"><i>⌁</i> 游戏积分、徽章与成就</div>
-      <div class="feature"><i>◇</i> 通关后解锁最终惊喜</div>
-    </div>
-  </div>
+  <div class="panel" id="about"><h2>空间功能预告</h2><p class="sub">让每一次进入，都有新的发现。</p><div class="feature-list">
+    <div class="feature"><i>✦</i> 个人昵称与玩家身份</div><div class="feature"><i>◎</i> 好友房间与组队入口</div><div class="feature"><i>⌁</i> 游戏积分、徽章与成就</div><div class="feature"><i>◇</i> 通关后解锁最终惊喜</div>
+  </div></div>
 </section>
 </main>
-<footer class="footer"><span>© 2026 POIUY'S SPACE · MADE FOR FRIENDS</span><span>PHASE 01 · LOBBY & NAVIGATION</span></footer>
+<footer class="footer"><span>© 2026 POIUY'S SPACE · MADE FOR FRIENDS</span><span>PHASE 02 · TREASURE HUNT</span></footer>
 </div>
 <div class="modal-backdrop" id="modal"><div class="modal"><h3 id="modalTitle">房间提示</h3><p id="modalText"></p><button class="btn primary" id="closeModal">知道了</button></div></div>
 <div class="toast" id="toast">已复制</div>
 <script>
 const $=id=>document.getElementById(id);
-let currentCode='';
 function showModal(title,msg){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('modal').classList.add('show')}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+let players=[],scores={},current=0,treasure=-1,dug=[],playing=false,round=0;
+function renderPlayers(){
+ $('playersList').innerHTML='';
+ players.forEach((p,i)=>{const row=document.createElement('div');row.className='score-row'+(playing&&i===current?' current':'');row.innerHTML=`<span>${i===current&&playing?'▶ ':''}${escapeHTML(p)}</span><b>${scores[p]||0} 分</b>`;$('playersList').appendChild(row)});
+ if(!players.length)$('playersList').innerHTML='<p class="small-note">还没有玩家，先添加你和朋友的昵称。</p>';
+ $('turnLabel').textContent=playing?`当前：${players[current]}`:(players.length?`${players.length} 位玩家已就位`:'等待玩家');
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addPlayer(){
+ const n=$('playerName').value.trim();if(!n){showModal('先输入昵称','给探险队成员起一个昵称吧。');return}
+ if(players.length>=4){showModal('探险队已满','一局最多支持 4 位玩家。');return}
+ if(players.includes(n)){showModal('昵称重复','换一个昵称吧，这样记分板更清楚。');return}
+ players.push(n);scores[n]=scores[n]||0;$('playerName').value='';renderPlayers();
+}
+function buildBoard(){
+ $('board').innerHTML='';
+ for(let i=0;i<25;i++){const b=document.createElement('button');b.className='tile';b.textContent=dug.includes(i)?'🕳️':'✦';b.setAttribute('aria-label',`地图地点 ${i+1}`);b.disabled=!playing||dug.includes(i);b.addEventListener('click',()=>dig(i));$('board').appendChild(b)}
+}
+function begin(){
+ if(!players.length){showModal('探险队还没有成员','请先添加至少一位玩家，再开始寻宝。');return}
+ round++;treasure=Math.floor(Math.random()*25);dug=[];current=0;playing=true;
+ $('roundLabel').textContent=`第 ${round} 局 · 寻找宝藏`; $('hint').textContent='探险开始！轮到 '+players[current]+'，选择地图上的一个地点挖掘。';
+ $('startGame').disabled=true;$('newRound').disabled=true;buildBoard();renderPlayers();
+}
+function dig(i){
+ if(!playing||dug.includes(i))return;dug.push(i);
+ const distance=Math.abs(Math.floor(i/5)-Math.floor(treasure/5))+Math.abs(i%5-treasure%5);
+ const buttons=[...$('board').children];buttons[i].disabled=true;
+ if(i===treasure){
+   buttons[i].classList.add('found');buttons[i].textContent='💎';playing=false;scores[players[current]]=(scores[players[current]]||0)+100;
+   $('hint').textContent=`🎉 ${players[current]} 找到宝藏啦！获得 +100 积分！宝藏已被发现。点击“再来一局”继续挑战。`;
+   $('roundLabel').textContent=`第 ${round} 局 · 已通关`;$('startGame').disabled=false;$('newRound').disabled=false;
+   buttons.forEach((b,j)=>{b.disabled=true;if(j===treasure){b.classList.add('found');b.textContent='💎'}else if(j===i){} });
+   renderPlayers();return;
+ }
+ buttons[i].classList.add('dug');buttons[i].textContent='🕳️';
+ let clue=distance<=1?'烫手！宝藏就在附近！':distance<=3?'很近了，继续往这个区域找！':distance<=5?'有点接近了，换个方向试试。':'还比较远，试试地图另一边。';
+ $('hint').textContent=`${players[current]} 挖掘了地点 ${i+1}。${clue}`;
+ current=(current+1)%players.length;renderPlayers();$('turnLabel').textContent=`下一位：${players[current]}`;
+}
+$('addPlayer').addEventListener('click',addPlayer);
+$('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')addPlayer()});
+$('startGame').addEventListener('click',begin);$('newRound').addEventListener('click',begin);
+$('treasureCard').addEventListener('click',()=>{$('treasureGame').style.display='block';$('games').style.display='none';$('home').style.display='none';window.scrollTo({top:0,behavior:'smooth'});if(!players.length){$('playerName').focus()}});
+$('backHome').addEventListener('click',()=>{$('treasureGame').style.display='none';$('games').style.display='block';$('home').style.display='block';window.scrollTo({top:0,behavior:'smooth'})});
+let currentCode='';
 function makeCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-$('createRoom').addEventListener('click',()=>{
- const name=$('roomName').value.trim();
- if(!name){showModal('给房间取个名字吧','例如：银河探险队、周末快乐小队。');return}
- currentCode=makeCode();$('roomCode').textContent=currentCode;$('roomCodeBox').hidden=false;
- showModal('房间入口已创建 ✦',`「${name}」的演示房间代码是 ${currentCode}。你可以复制代码分享给朋友。当前版本还没有跨设备实时联机功能。`);
-});
+$('createRoom').addEventListener('click',()=>{const name=$('roomName').value.trim();if(!name){showModal('给房间取个名字吧','例如：银河探险队、周末快乐小队。');return}currentCode=makeCode();$('roomCode').textContent=currentCode;$('roomCodeBox').hidden=false;showModal('房间入口已创建 ✦',`「${name}」的演示房间代码是 ${currentCode}。当前还不能让不同设备实时联机。`)});
 $('copyCode').addEventListener('click',async()=>{if(!currentCode)return;try{await navigator.clipboard.writeText(currentCode);toast('房间代码已复制')}catch(e){toast('房间代码：'+currentCode)}});
-$('joinRoom').addEventListener('click',()=>{
- const code=$('joinCode').value.trim().toUpperCase();
- if(!code){showModal('还没有输入房间代码','请先向创建房间的朋友索取代码。');return}
- showModal('多人联机即将上线',`你输入的代码是 ${code}。当前第一阶段仅完成房间界面，真实跨设备加入和同步会在后续阶段实现。`);
-});
+$('joinRoom').addEventListener('click',()=>{const code=$('joinCode').value.trim().toUpperCase();if(!code){showModal('还没有输入房间代码','请先向创建房间的朋友索取代码。');return}showModal('跨设备联机尚未开放',`你输入的代码是 ${code}。当前版本暂不支持从另一台设备加入同一个实时房间。`)});
 $('closeModal').addEventListener('click',()=>$('modal').classList.remove('show'));
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
 </script>
