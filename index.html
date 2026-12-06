@@ -46,6 +46,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
   transform: translate(-50%, 0) scale(1);
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="shell">
@@ -170,6 +171,25 @@ function showMissPopup() {
     popup.classList.remove('show');
   }, 1000);
 }  
+  
+// POIUY SPACE · Supabase 在线后台连接
+const SUPABASE_URL = 'https://dsopgqodnevjewydfxbb.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_BWBx53NuOgA79QpZPX4Vvw_Eo7sz9A2';
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log('POIUY SPACE 在线后台连接已初始化！');
+  db.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    console.error('Supabase 连接检查失败：', error.message);
+  } else {
+    console.log('Supabase 客户端初始化成功！');
+  }
+});
+
 let players=[],scores={},current=0,treasure=-1,dug=[],playing=false,round=0;
 function renderPlayers(){
  $('playersList').innerHTML='';
