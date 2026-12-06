@@ -66,7 +66,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
   <div class="section-head"><div><h2>探索游戏宇宙</h2><p>第一个游戏已经可以体验，其他入口正在开发中。</p></div><span class="tag">PHASE 02 · FIRST GAME</span></div>
   <div class="games">
     <article class="game ready" id="treasureCard" style="--glow:#54e7ff"><div class="game-icon">🗺️</div><h3>寻宝大冒险</h3><p>探索未知地图，搜集线索，找到隐藏宝藏。</p><div class="game-foot"><span>ADVENTURE</span><span class="soon">现在开玩 ↗</span></div></article>
-    <article class="game" style="--glow:#ffcb69"><div class="game-icon">⚡</div><h3>反应力挑战</h3><p>争分夺秒，看看谁才是反应速度之王。</p><div class="game-foot"><span>ARCADE</span><span class="soon">即将开放</span></div></article>
+    <article class="game" id="reactionCard" style="--glow:#ffcb69"><div class="game-icon">⚡</div><h3>反应力挑战</h3><p>争分夺秒，看看谁才是反应速度之王。</p><div class="game-foot"><span>ARCADE</span><span class="soon">即将开放</span></div></article>
     <article class="game" style="--glow:#a98cff"><div class="game-icon">🔍</div><h3>侦探解谜</h3><p>拼凑蛛丝马迹，和朋友一起揭开谜底。</p><div class="game-foot"><span>MYSTERY</span><span class="soon">即将开放</span></div></article>
     <article class="game" style="--glow:#6df0c0"><div class="game-icon">🐱</div><h3>电子宠物</h3><p>领养一位小伙伴，一起照顾它慢慢长大。</p><div class="game-foot"><span>SIMULATION</span><span class="soon">即将开放</span></div></article>
     <article class="game" style="--glow:#ff8fcb"><div class="game-icon">💗</div><h3>人格小游戏</h3><p>回答有趣选择题，发现你的专属趣味称号。</p><div class="game-foot"><span>QUIZ</span><span class="soon">即将开放</span></div></article>
@@ -100,7 +100,38 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
   </div>
 </section>
 
-<section class="room" id="room">
+<section class="room" 
+<section id="reactionGame" style="display:none;padding:24px 16px;max-width:760px;margin:auto">
+  <div style="text-align:center">
+    <div style="color:#42e8ff;font-size:12px;letter-spacing:3px">POIUY SPACE · GAME 02</div>
+    <h1 style="font-size:32px;margin:15px 0">⚡ 反应力挑战</h1>
+    <p style="color:#aabbd4">看看谁的反应速度最快！</p>
+  </div>
+
+  <div style="margin:24px 0;padding:20px;background:#101d38;border:1px solid #34516e;border-radius:18px">
+    <label>玩家昵称（最多4人，用英文逗号隔开）</label>
+    <input id="reactionNames" placeholder="例如：小明,小红,小刚"
+      style="width:100%;box-sizing:border-box;padding:13px;margin-top:10px;border-radius:10px">
+    <button id="reactionStart" class="btn primary" style="width:100%;margin-top:14px">开始挑战</button>
+  </div>
+
+  <div style="text-align:center;padding:25px;background:#101d38;border:1px solid #34516e;border-radius:18px">
+    <div id="reactionTurn" style="color:#aabbd4">等待开始</div>
+    <div id="reactionSignal" style="margin:25px 0;padding:55px 10px;background:#26344b;border-radius:16px;font-size:25px;font-weight:bold;color:white">
+      准备好了吗？
+    </div>
+    <button id="reactionClick" class="btn primary" style="width:100%;padding:18px" disabled>等待信号</button>
+    <p id="reactionMessage" style="color:#aabbd4;margin-top:15px">点击开始挑战，准备测试你的反应速度</p>
+  </div>
+
+  <div style="margin-top:22px;padding:20px;background:#101d38;border-radius:18px">
+    <h3>🏆 实时成绩排行榜</h3>
+    <div id="reactionResults" style="color:#aabbd4">挑战开始后，这里会显示成绩。</div>
+  </div>
+
+  <button id="reactionBack" class="btn" style="width:100%;margin-top:20px">← 返回游戏大厅</button>
+</section>
+id="room">
   <div class="panel">
     <h2>建立你们的多人空间</h2>
     <p class="sub">给房间起个名字，生成一个房间代码，再把代码分享给朋友。</p>
@@ -184,6 +215,12 @@ $('addPlayer').addEventListener('click',addPlayer);
 $('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')addPlayer()});
 $('startGame').addEventListener('click',begin);$('newRound').addEventListener('click',begin);
 $('treasureCard').addEventListener('click',()=>{$('treasureGame').style.display='block';$('games').style.display='none';$('home').style.display='none';window.scrollTo({top:0,behavior:'smooth'});if(!players.length){$('playerName').focus()}});
+  $('reactionCard').addEventListener('click',()=>{
+  $('reactionGame').style.display='block';
+  $('games').style.display='none';
+  $('home').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
 $('backHome').addEventListener('click',()=>{$('treasureGame').style.display='none';$('games').style.display='block';$('home').style.display='block';window.scrollTo({top:0,behavior:'smooth'})});
 let currentCode='';
 function makeCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
@@ -192,5 +229,159 @@ $('copyCode').addEventListener('click',async()=>{if(!currentCode)return;try{awai
 $('joinRoom').addEventListener('click',()=>{const code=$('joinCode').value.trim().toUpperCase();if(!code){showModal('还没有输入房间代码','请先向创建房间的朋友索取代码。');return}showModal('跨设备联机尚未开放',`你输入的代码是 ${code}。当前版本暂不支持从另一台设备加入同一个实时房间。`)});
 $('closeModal').addEventListener('click',()=>$('modal').classList.remove('show'));
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
+  
+(() => {
+  const $r = id => document.getElementById(id);
+
+  let names = [];
+  let results = [];
+  let playerIndex = 0;
+  let attempt = 0;
+  let startTime = 0;
+  let timer = null;
+  let phase = 'idle';
+  let finished = false;
+
+  function renderResults() {
+    const sorted = [...results].sort((a, b) => a.avg - b.avg);
+    $r('reactionResults').innerHTML = sorted.length
+      ? sorted.map((p, i) =>
+          `<p>${i + 1}. ${p.name}：${p.avg.toFixed(0)} 毫秒</p>`
+        ).join('')
+      : '挑战开始后，这里会显示成绩。';
+  }
+
+  function nextAttempt() {
+    clearTimeout(timer);
+    phase = 'waiting';
+    attempt++;
+
+    const name = names[playerIndex];
+    $r('reactionTurn').textContent =
+      `${name} · 第 ${attempt}/3 次挑战`;
+
+    $r('reactionSignal').style.background = '#26344b';
+    $r('reactionSignal').textContent = '请等待绿色信号…';
+    $r('reactionClick').disabled = false;
+    $r('reactionClick').textContent = '等待信号';
+    $r('reactionMessage').textContent = '不要提前点击哦！';
+
+    const delay = 1500 + Math.random() * 3000;
+
+    timer = setTimeout(() => {
+      if (phase !== 'waiting') return;
+      phase = 'ready';
+      startTime = performance.now();
+
+      $r('reactionSignal').style.background = '#087d48';
+      $r('reactionSignal').textContent = '🟢 现在点击！';
+      $r('reactionClick').textContent = '立即点击！';
+      $r('reactionMessage').textContent = '快！快！快！';
+    }, delay);
+  }
+
+  function finishGame() {
+    finished = true;
+    phase = 'finished';
+    clearTimeout(timer);
+
+    $r('reactionTurn').textContent = '🎉 全部挑战完成！';
+    $r('reactionSignal').style.background = '#26344b';
+    $r('reactionSignal').textContent = '挑战结束！';
+    $r('reactionClick').disabled = true;
+    $r('reactionClick').textContent = '挑战完成';
+    $r('reactionMessage').textContent = '恭喜所有玩家完成挑战！';
+
+    renderResults();
+  }
+
+  function handleClick() {
+    if (phase === 'waiting') {
+      clearTimeout(timer);
+      phase = 'idle';
+
+      results[playerIndex].times.push(1000);
+      $r('reactionSignal').style.background = '#713044';
+      $r('reactionSignal').textContent = '太早啦！';
+      $r('reactionMessage').textContent = '抢跑了，本次记为 1000 毫秒。';
+
+      $r('reactionClick').disabled = true;
+      $r('reactionClick').textContent = '本次结束';
+
+      setTimeout(advance, 1000);
+      return;
+    }
+
+    if (phase !== 'ready') return;
+
+    const time = Math.round(performance.now() - startTime);
+    results[playerIndex].times.push(time);
+    phase = 'idle';
+
+    $r('reactionSignal').style.background = '#26344b';
+    $r('reactionSignal').textContent = `⚡ ${time} 毫秒`;
+    $r('reactionMessage').textContent = '成绩已记录！';
+    $r('reactionClick').disabled = true;
+    $r('reactionClick').textContent = '本次完成';
+
+    renderResults();
+    setTimeout(advance, 1000);
+  }
+
+  function advance() {
+    if (attempt >= 3) {
+      playerIndex++;
+      attempt = 0;
+    }
+
+    if (playerIndex >= names.length) {
+      results.forEach(p => {
+        p.avg = p.times.reduce((a, b) => a + b, 0) / p.times.length;
+      });
+      finishGame();
+    } else {
+      nextAttempt();
+    }
+  }
+
+  $r('reactionStart').addEventListener('click', () => {
+    clearTimeout(timer);
+
+    names = $r('reactionNames').value
+      .split(/[,，、]/)
+      .map(n => n.trim())
+      .filter(Boolean)
+      .slice(0, 4);
+
+    if (!names.length) {
+      $r('reactionMessage').textContent = '请先输入至少一位玩家的昵称！';
+      return;
+    }
+
+    playerIndex = 0;
+    attempt = 0;
+    finished = false;
+    results = names.map(name => ({
+      name,
+      times: [],
+      avg: 0
+    }));
+
+    renderResults();
+    nextAttempt();
+  });
+
+  $r('reactionClick').addEventListener('click', handleClick);
+
+  $r('reactionBack').addEventListener('click', () => {
+    clearTimeout(timer);
+    phase = 'idle';
+    $r('reactionGame').style.display = 'none';
+    $r('games').style.display = 'block';
+    $r('home').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
 </script>
 </body></html>
