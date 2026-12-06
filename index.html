@@ -132,6 +132,21 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 
   <button id="reactionBack" class="btn" style="width:100%;margin-top:20px">← 返回游戏大厅</button>
 </section>
+  <section id="authPanel" style="padding:24px 16px;max-width:500px;margin:30px auto;background:#101d38;border:1px solid #34516e;border-radius:18px">
+  <h2 style="text-align:center">🚀 POIUY SPACE 账号中心</h2>
+  <p style="text-align:center;color:#aabbd4">登录或注册账号，和好友一起畅玩</p>
+
+  <input id="authEmail" type="email" placeholder="请输入邮箱"
+    style="width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border-radius:10px">
+
+  <input id="authPassword" type="password" placeholder="请输入密码（至少6位）"
+    style="width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border-radius:10px">
+
+  <button id="authRegister" class="btn primary" style="width:100%;margin-top:10px">注册账号</button>
+  <button id="authLogin" class="btn" style="width:100%;margin-top:10px">登录账号</button>
+
+  <p id="authMessage" style="text-align:center;color:#aabbd4"></p>
+</section>
 <section class="room" id="room">
   <div class="panel">
     <h2>建立你们的多人空间</h2>
@@ -402,6 +417,53 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').clas
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
+// POIUY SPACE · 账号注册与登录
+const authMessage = document.getElementById('authMessage');
 
+document.getElementById('authRegister').addEventListener('click', async () => {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  if (!email || password.length < 6) {
+    authMessage.textContent = '请输入有效邮箱和至少6位密码！';
+    return;
+  }
+
+  authMessage.textContent = '正在注册……';
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    authMessage.textContent = '注册失败：' + error.message;
+  } else {
+    authMessage.textContent = '注册请求成功！请检查邮箱并完成验证。';
+  }
+});
+
+document.getElementById('authLogin').addEventListener('click', async () => {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  if (!email || !password) {
+    authMessage.textContent = '请先填写邮箱和密码！';
+    return;
+  }
+
+  authMessage.textContent = '正在登录……';
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    authMessage.textContent = '登录失败：' + error.message;
+  } else {
+    authMessage.textContent = '🎉 登录成功！欢迎回来！';
+  }
+});
 </script>
 </body></html>
